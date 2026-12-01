@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JellyThistle — Jellyfin plugins</title>
+<meta name="description" content="JellyThistle is the home of Mike's Jellyfin plugins. First up: JellyThistle Subs, a fork of the official OpenSubtitles plugin that searches the right language variant.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1026; color: #e8eaf6; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; text-align: center; }
+  .logo { width: 180px; height: auto; }
+  .wordmark { width: min(420px, 90%); height: auto; margin-top: 1rem; }
+  h1 { font-size: 1.35rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+  p { line-height: 1.6; color: #c3c8e8; }
+  .card { background: #141a3d; border: 1px solid #2a3370; border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 2rem; text-align: left; }
+  .card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #e8eaf6; }
+  .card p { margin: 0.25rem 0; }
+  .status { display: inline-block; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: #9fd8a8; border: 1px solid #2f5d3a; border-radius: 999px; padding: 0.15rem 0.6rem; margin-bottom: 0.5rem; }
+  a { color: #8ab8ff; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #7c84b8; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/jellythistle-logo.png" alt="JellyThistle logo: a purple thistle whose green foliage forms the letter J, inside a purple to blue gradient triangle">
+  <br>
+  <img class="wordmark" src="assets/jellythistle-wordmark.png" alt="JellyThistle">
+  <h1>Jellyfin plugins, built out of one stubborn subtitle search.</h1>
+  <p>JellyThistle is the umbrella for my Jellyfin plugins, the same way WPThistle covers my WordPress plugins and MoneyThistle is my money app. One project lives here so far, and it is still in development. There is nothing to download yet.</p>
+
+  <section class="card">
+    <span class="status">In development</span>
+    <h2>JellyThistle Subs — Slightly Better Subtitles</h2>
+    <p>A fork of the official OpenSubtitles plugin for Jellyfin. The official plugin collapses regional language variants and then hard-codes Portuguese to European Portuguese, so a search for Brazilian Portuguese subtitles returns only AI-translated results while the human-made ones sit unrequested. This fork fixes the search: region-correct languages, broader result passes, and real control over AI and machine-translated subtitles.</p>
+    <p>It started with a Brazilian film, a subtitle search that returned four AI translations, and the same search in another client returning nine proper results from the same source.</p>
+  </section>
+
+  <footer>
+    <p>Source will live under the <a href="https://github.com/JellyThistle">JellyThistle GitHub organization</a> when the first release is ready.</p>
+  </footer>
+</main>
+</body>
+</html>
