@@ -1,0 +1,20 @@
+[
+  {
+    "category": "Subtitles",
+    "description": "Slightly Better Subtitles: a fork of the official OpenSubtitles plugin for Jellyfin with region-correct language resolution (pt-BR stays pt-BR), multi-pass search with merge, dedupe and a documented request budget, identity classification instead of silent filtering, vote-weighted ranking, and per-mode controls for AI- and machine-translated subtitles. Installs alongside the official plugin under its own GUID.",
+    "guid": "8c259b53-6438-4d3f-ac4d-da6046a521c0",
+    "name": "JellyThistle Subs",
+    "overview": "Slightly Better Subtitles: region-correct OpenSubtitles downloads for Jellyfin",
+    "owner": "jellythistle",
+    "versions": [
+      {
+        "changelog": "First packaged release of the fork: region-correct language resolution, multi-pass search with merge, dedupe and a documented request budget, identity classification, vote-weighted ranking, and per-mode controls for AI- and machine-translated subtitles. Installs alongside the official OpenSubtitles plugin under its own GUID.",
+        "checksum": "05f09f1c037cb7725910f61dfe636387",
+        "sourceUrl": "https://jelly.thistle.casa/jellythistle-subs_1.0.0.0.zip",
+        "targetAbi": "12.0.0.0",
+        "timestamp": "2026-12-24T16:14:22Z",
+        "version": "1.0.0.0"
+      }
+    ]
+  }
+]
