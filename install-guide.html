@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JellyThistle Subs — Install and settings guide</title>
+<meta name="description" content="How to install and configure JellyThistle Subs, the OpenSubtitles plugin fork for Jellyfin: repository install, OpenSubtitles sign-in, Portuguese variant, and AI/machine subtitle settings.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1026; color: #e8eaf6; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.5rem; color: #e8eaf6; }
+  p, li { line-height: 1.6; color: #c3c8e8; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: #9fd8a8; }
+  a { color: #8ab8ff; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #7c84b8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>JellyThistle Subs — install and settings guide</h1>
+
+  <h2>What this plugin is</h2>
+  <p>JellyThistle Subs is a fork of the official Jellyfin OpenSubtitles plugin. It fixes three things: regional language variants are resolved correctly (a Brazilian Portuguese request is searched as pt-BR, not European Portuguese), search runs in several passes instead of one narrow query, and AI/machine-translated subtitles are under your control. It targets Jellyfin 12.4.0. No telemetry, no paid tier.</p>
+  <p>You do <strong>not</strong> need an OpenSubtitles API key to use this plugin. The plugin carries its own consumer key, built in. You only ever enter your own OpenSubtitles <strong>username and password</strong> in the plugin settings, and only if you want downloads (search works without an account; downloads use your account's quota).</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>In Jellyfin, open <strong>Dashboard → Plugins → Repositories</strong> and add a repository with this URL: <code>https://jelly.thistle.casa/manifest.json</code></li>
+    <li>Open the <strong>Catalogue</strong>, find <strong>JellyThistle Subs</strong>, and install version 1.0.0.0.</li>
+    <li>Restart Jellyfin when it prompts you.</li>
+    <li>The plugin installs alongside the official OpenSubtitles plugin; it does not replace it. In each library's subtitle settings, enable only <strong>one</strong> OpenSubtitles fetcher (this one or the official one), so the same search does not run twice.</li>
+  </ol>
+  <p>Manual install (alternative): unzip the release package into a <code>plugins/JellyThistleSubs</code> folder of your Jellyfin install. The folder must contain only the plugin DLL and its <code>meta.json</code>; extra copies of Jellyfin assemblies in that folder can stop the subtitle provider from registering.</p>
+
+  <h2>Configure</h2>
+  <p>Open <strong>Dashboard → Plugins → JellyThistle Subs</strong>.</p>
+  <ul>
+    <li><strong>Username / Password:</strong> your OpenSubtitles username and password. Use the <strong>username, not your email address</strong> — OpenSubtitles rejects email logins, and the plugin will mark the credentials invalid.</li>
+    <li><strong>Default Portuguese variant:</strong> used when a request arrives as generic Portuguese with no variant. Defaults to Brazilian Portuguese (pt-BR). This is a free-text field, not a pick-list: type <code>pt-PT</code> if you want European Portuguese instead; the value you save is remembered.</li>
+    <li><strong>AI/machine settings (four):</strong> separate controls for AI-translated and machine-translated subtitles, for manual search and for automatic downloads. Each is one of: include, exclude, include ranked below human subtitles, or exclude unless no human subtitle exists. The defaults are the recommended behaviour and most users should leave them alone: manual search includes them ranked below human-made subtitles and labelled <code>[AI translated]</code> / <code>[machine translated]</code>; automatic downloads use them only when no human-made subtitle was found.</li>
+  </ul>
+
+  <h2>Reading search results</h2>
+  <ul>
+    <li>A hash match, or metadata that agrees with the item, counts as a <strong>match</strong>. Automatic downloads only ever take a proven match.</li>
+    <li>Manual search shows everything found. Results that cannot be verified are labelled <code>[identity unverified]</code>; results whose metadata disagrees are labelled <code>[different title/episode metadata]</code>. Nothing disappears silently.</li>
+    <li>Ranking order: hash matches, identity, human before machine before AI, trusted uploaders, rating weighted by votes (a 10.0 from 2 votes ranks below an 8.5 from 2,000 votes), then download count.</li>
+  </ul>
+
+  <h2>One Jellyfin setting that can look like a plugin bug</h2>
+  <p>If a film's audio already matches the subtitle language you want (for example a Portuguese-audio film), Jellyfin may skip the download because of the library option <strong>"Skip if the default audio track matches the download language"</strong>. That is a Jellyfin core library setting, not something this plugin controls. Turn it off in that library's settings if you want subtitles anyway.</p>
+
+  <h2>Removing it</h2>
+  <p>Uninstall JellyThistle Subs from <strong>Dashboard → Plugins</strong> like any other plugin. The official OpenSubtitles plugin and its configuration are untouched by installing or removing this fork.</p>
+
+  <footer><p><a href="https://jelly.thistle.casa/">Back to JellyThistle</a></p></footer>
+</main>
+</body>
+</html>
